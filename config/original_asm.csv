@@ -1,0 +1,15 @@
+name
+clip_with_frustum
+isvu0_busy
+isvu1_busy
+MakeupVertexNoShade
+vu0_aabb_from_minmax
+OBJ_world2local_vu0_mtx1
+vu0_xform_bbox
+vu0_mul_mtx01
+vu0_mul_mtx10
+PerlinNoise_noise1d
+PerlinNoise_noise2d
+PerlinNoise_noise3d
+ClothPhysEnv_IntegrateSysOverTime
+OBJ_world2local_matrix

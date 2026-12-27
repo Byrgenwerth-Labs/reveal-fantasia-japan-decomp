@@ -1,0 +1,2 @@
+file,address,text,evidence
+src/eqfairy.c,0x001E3280,外す,"no code reads it. It stands in front of the first switch table of the file. The word means to take something off, as _ctrl_comm does with a fairy that is on its button already"

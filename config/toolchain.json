@@ -1,0 +1,11 @@
+{
+  "compilers": "~/ps2-compilers",
+  "cc": "ee-gcc2.9-991111-01/bin/ee-gcc",
+  "as": "ee-gcc2.9-991111-01/ee/bin/as",
+  "cflags": "-O2 -g -G0",
+  "ownflags": "src/=-O1",
+  "asflags": "-g -G0 -al=/dev/null",
+  "original": "/fairy/",
+  "workdir": "",
+  "encoding": "cp932"
+}

@@ -1,0 +1,55 @@
+// globals.c -- the variables that all parts of the game share
+
+#include "common.h"
+
+PADdata *Pad0 = NULL;
+WORLD *pWorld = NULL;
+void *tcache = NULL;
+DWORD gVram = 0;
+DWORD gZBuff = 0;
+vec4d camera_last_position = { 0.0f };
+quaternion camera_last_orientation = { 0.0f };
+float first_person_phi = 0.0f;
+float first_person_theta = 0.0f;
+BYTE bCameraFromBack = 0;
+BYTE bCameraLock = 0;
+ULONG32 tick = 0;
+ULONG32 last_tick = 0;
+ULONG32 sys_tick = 0;
+ULONG32 num_ticks = 0;
+BYTE disp_flag = 0;
+BYTE last_disp_flag = 0;
+BYTE reset_tick = 0;
+BOOL lock_player = 0;
+BOOL targeting = 0;
+BOOL in_menu = 0;
+BOOL in_fairy_eye = 0;
+BOOL in_first_person = 0;
+int n_pad_inactive = 0;
+int current_map = 0;
+int next_map = 0;
+int last_map = 0;
+vec4d warp_pos = { 0.0f };
+float warp_dir = 0.0f;
+BOOL bWarpForceUpdate = 0;
+BOOL bWarpNoUpdate = 0;
+Object *m_mant = NULL;
+DWORD timer_value = 0;
+DWORD dwTimeSlow = 0;
+BOOL bCloseUp = 0;
+BOOL bShadowOn = 0;
+DWORD nWarpFunc = 0;
+DatabaseHeader database = { 0 };
+Object *npc[32] = { NULL };
+int num_cells = 0;
+Object *cell[256] = { NULL };
+Object *obj_array[512] = { NULL };
+float player_mass_backup = 0.0f;
+DWORD poison_timer = 0;
+DWORD poison_hp_count = 0;
+DWORD poison_timer2 = 0;
+DWORD blue_timer = 0;
+DWORD blue_ap_count = 0;
+DWORD player_dead_entry = 0;
+DWORD lava_timer = 0;
+BOOL bCameraDebug = 0;
