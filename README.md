@@ -107,6 +107,22 @@ A function counts as matched when its length and every instruction are identical
 
 </details>
 <details>
+<summary><b>What is missing</b></summary>
+
+The map and the figures count the code that this project decompiles: 506,092 of the 642,424 bytes of code in the executable (79%). The rest isn't here:
+
+| What | Functions | Bytes | |
+|---|---|---|---|
+| Functions of the game that are assembly in the original | 14 | 1,920 | listed in `config/original_asm.csv` |
+| Libraries that come with the tools: Sony's, the C library, GCC's | 622 | 106,984 | part of every PS2 game |
+| zlib | 29 | 13,052 | public source |
+| Programs for the vector units |  | 6,480 | **not decompiled**; not C |
+| Without a name: the space between functions, and small pieces of the libraries |  | 7,896 |  |
+
+[`config/left_out.csv`](config/left_out.csv) names every function of it.
+
+</details>
+<details>
 <summary><b>What counts</b></summary>
 
 2,040 functions, 508,012 bytes, in 143 C files, and five files with only variables: all of the game's own code that was written in C. Its assembler files (3 KB) and zlib 1.1.3 (13 KB), which the game contains, are listed apart in NOTES.md. GCC's library, newlib and Sony's libraries are left out.
