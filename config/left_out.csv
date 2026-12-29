@@ -2,6 +2,58 @@ address,size,name,file,what
 0x00100008,172,_start,,"Sony, C library, GCC"
 0x001000B8,8,_exit,,"Sony, C library, GCC"
 0x001000C0,8,_root,,"Sony, C library, GCC"
+0x00178AA4,296,f_sincos,,the game's own: assembly for vectors and angles
+0x00178BCC,32,f_sin,,the game's own: assembly for vectors and angles
+0x00178BEC,32,f_cos,,the game's own: assembly for vectors and angles
+0x00178C0C,40,f_tan,,the game's own: assembly for vectors and angles
+0x00178C34,160,f_atan,,the game's own: assembly for vectors and angles
+0x00178CD4,212,f_atan2,,the game's own: assembly for vectors and angles
+0x00178DA8,192,f_asin,,the game's own: assembly for vectors and angles
+0x00178E68,28,f_acos,,the game's own: assembly for vectors and angles
+0x00178E84,44,v3d_avg,,the game's own: assembly for vectors and angles
+0x00178EB0,60,v3d_avg4,,the game's own: assembly for vectors and angles
+0x00178EEC,32,v3d_scale,,the game's own: assembly for vectors and angles
+0x00178F0C,32,v3d_copy_scale,,the game's own: assembly for vectors and angles
+0x00178F2C,36,v3d_scale_add,,the game's own: assembly for vectors and angles
+0x00178F50,40,v3d_scale_add2,,the game's own: assembly for vectors and angles
+0x00178F78,40,v3d_dist,,the game's own: assembly for vectors and angles
+0x00178FA4,36,v3d_dist_squared,,the game's own: assembly for vectors and angles
+0x00178FC8,32,v3d_mag,,the game's own: assembly for vectors and angles
+0x00178FEC,52,v3d_normalize,,the game's own: assembly for vectors and angles
+0x00179020,8,v3d_normalize2,,the game's own: assembly for vectors and angles
+0x0017902C,32,v3d_dotprod,,the game's own: assembly for vectors and angles
+0x0017904C,32,v3d_crossprod,,the game's own: assembly for vectors and angles
+0x0017906C,16,v3d_normalized_dir,,the game's own: assembly for vectors and angles
+0x0017907C,36,v3d_normal,,the game's own: assembly for vectors and angles
+0x001790A0,44,v3d_perp,,the game's own: assembly for vectors and angles
+0x001790CC,40,v3d_lerp,,the game's own: assembly for vectors and angles
+0x001790F4,32,v2d_mag,,the game's own: assembly for vectors and angles
+0x00179118,44,v2d_dist,,the game's own: assembly for vectors and angles
+0x00179148,52,v2d_normalize,,the game's own: assembly for vectors and angles
+0x0017917C,52,v2d_copy_normalize,,the game's own: assembly for vectors and angles
+0x001791B0,64,v2d_normalized_dir,,the game's own: assembly for vectors and angles
+0x001791F0,36,v2d_dotprod,,the game's own: assembly for vectors and angles
+0x0017921C,52,v2d_lerp,,the game's own: assembly for vectors and angles
+0x00179250,40,v4d_avg,,the game's own: assembly for vectors and angles
+0x00179278,56,v4d_avg4,,the game's own: assembly for vectors and angles
+0x001792B0,32,v4d_scale,,the game's own: assembly for vectors and angles
+0x001792D0,32,v4d_copy_scale,,the game's own: assembly for vectors and angles
+0x001792F0,40,v4d_scale_add,,the game's own: assembly for vectors and angles
+0x00179318,40,v4d_scale_add2,,the game's own: assembly for vectors and angles
+0x00179340,40,v4d_lerp,,the game's own: assembly for vectors and angles
+0x00179368,32,m4_set_identity,,the game's own: assembly for vectors and angles
+0x00179388,44,v3d_rotate,,the game's own: assembly for vectors and angles
+0x001793B4,48,v3d_transform,,the game's own: assembly for vectors and angles
+0x001793E4,64,m4_rotate_vector,,the game's own: assembly for vectors and angles
+0x00179428,64,m4_rotate_vec3d,,the game's own: assembly for vectors and angles
+0x0017946C,88,m4_rotate_vector_normalize,,the game's own: assembly for vectors and angles
+0x001794C8,68,m4_transform_vector,,the game's own: assembly for vectors and angles
+0x00179510,72,m4_transform_vec3d,,the game's own: assembly for vectors and angles
+0x0017955C,116,m4_multiply_quick,,the game's own: assembly for vectors and angles
+0x001795D0,120,m4_multiply,,the game's own: assembly for vectors and angles
+0x00179648,68,m4_transpose,,the game's own: assembly for vectors and angles
+0x0017968C,60,m4_matrix_scale,,the game's own: assembly for vectors and angles
+0x001796C8,48,m4_scale_matrix,,the game's own: assembly for vectors and angles
 0x0017DC28,160,uncompress,uncompr.c,zlib
 0x0017DCC8,92,inflateReset,inflate.c,zlib
 0x0017DD28,108,inflateEnd,inflate.c,zlib

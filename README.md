@@ -115,10 +115,11 @@ The map and the figures count the code that this project decompiles: 506,092 of 
 
 | What | Functions | Bytes | |
 |---|---|---|---|
+| **The game's own:** assembly files for angles, vectors and matrices, one of them `trig.s` | 52 | 3,108 | **not decompiled** |
 | Functions of the game that are assembly in the original | 14 | 1,920 | listed in `config/original_asm.csv` |
 | Libraries that come with the tools: Sony's, the C library, GCC's | 622 | 106,984 | part of every PS2 game |
 | zlib | 29 | 13,052 | public source |
-| Without a name: the space between functions, and small pieces of the libraries |  | 7,896 |  |
+| Without a name: the space between functions, and small pieces of the libraries |  | 4,788 |  |
 
 The programs for the vector units, 6,480 bytes, are here: 1 file in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLPS_250.94 vu` compares them with the original, and all are identical. The figures don't count them.
 
