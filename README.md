@@ -1,4 +1,33 @@
-# Reveal Fantasia decompilation (Japan, 2002-02-12)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="Reveal Fantasia. Japan. One colour is still out of order. With the share of its functions and code matched so far." width="100%">
+</picture>
+
+<div align="center">
+
+*A byte-matching decompilation of Reveal Fantasia - Mariel to Yousei Monogatari*<br>
+*(PlayStation 2, Japan): C that the original compiler turns back*<br>
+*into the game's own instructions, function by function.*
+
+</div>
+
+<div align="center">
+
+<sub>[status](docs/status.svg) &nbsp;·&nbsp; [what the code revealed](NOTES.md) &nbsp;·&nbsp; [which C gives which code](docs/idioms.md) &nbsp;·&nbsp; [the source rules](AGENTS.md)</sub>
+
+</div>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-how-it-works-dark.svg">
+  <img src="docs/readme/heading-how-it-works-light.svg" alt="How it works" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" alt="The source in src/ is compiled again with the original compiler and options, and compared with the original, function by function." width="100%">
+</picture>
 
 A byte-matching decompilation of **Reveal Fantasia - Mariel to Yousei Monogatari** for the PlayStation 2, SLPS-25094. The game's executable still has the debug info, so types, names, source files and lines are the originals. It is C, and optimised.
 
@@ -8,14 +37,12 @@ The one that is open is MRCLS_draw (`src/src/miracles.c`), which draws the ring 
 
 NOTES.md says how the compiler was found, what the executable holds, which odd forms the source has and why, and which mistakes the original has.
 
-No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game. The texts and tables that stand in the code are here, because the source doesn't match without them. They belong to their owners.
-This is an unofficial project, not connected with the game's developer or publisher.
+<a id="setup"></a>
 
-## What counts
-
-2,040 functions, 508,012 bytes, in 143 C files, and five files with only variables: all of the game's own code that was written in C. Its assembler files (3 KB) and zlib 1.1.3 (13 KB), which the game contains, are listed apart in NOTES.md. GCC's library, newlib and Sony's libraries are left out.
-
-## Setup
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-setup-dark.svg">
+  <img src="docs/readme/heading-setup-light.svg" alt="Setup" width="100%">
+</picture>
 
 1. Put the game's executable, `SLPS_250.94`, in `orig/` (3,534,841 bytes). SHA-1: `7ff4d4995cc9d9662a13acf2a2a7e70716231323`
 2. Unpack Sony's compiler `ee-gcc2.9-991111-01` into a folder of its name in WSL, and enter the folder above it as "compilers" in `config/toolchain.json`, or set `HH_COMPILERS` in both Windows and WSL. It is a 32-bit Linux program, so WSL has to be able to run those:
@@ -33,7 +60,12 @@ This is an unofficial project, not connected with the game's developer or publis
 
 You need Python 3.9 or later. `pip install capstone` adds instruction text to the listings.
 
-## Working on a function
+<a id="working-on-a-function"></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/heading-working-dark.svg">
+  <img src="docs/readme/heading-working-light.svg" alt="Working on a function" width="100%">
+</picture>
 
 ```
 python tools/show.py PICT_draw              # instructions with source lines, variables with registers
@@ -61,7 +93,27 @@ build/bin/rules                             # check src/ against the source rule
 
 A function counts as matched when its length and every instruction are identical, every address points at the same function, variable or constant as in the original, and it declares the same static variables. It must also pass the [match] rules (`rules`); until then it stands in `notes/open/`, not in `src/`.
 
-## Compiler
+<table>
+<tr>
+<td>
+<details>
+<summary><b>The progress map</b></summary>
+
+<img src="docs/status.svg" alt="Progress map" width="780">
+
+<sub>Left: every function in address order; green is matched, yellow-green is open. Right: every source file, sized by its functions, filled from the bottom with its matched share. Grey is assembly in the original, which is counted apart. `python tools/status_chart.py` redraws it from `config/functions.csv` and `notes/open/`.</sub>
+
+<!-- status:figures -->2,025 of 2,026 functions matched (99.95%), 504,724 of 506,092 bytes (99.73%).
+
+</details>
+<details>
+<summary><b>What counts</b></summary>
+
+2,040 functions, 508,012 bytes, in 143 C files, and five files with only variables: all of the game's own code that was written in C. Its assembler files (3 KB) and zlib 1.1.3 (13 KB), which the game contains, are listed apart in NOTES.md. GCC's library, newlib and Sony's libraries are left out.
+
+</details>
+<details>
+<summary><b>Compiler</b></summary>
 
 | | |
 |---|---|
@@ -69,7 +121,9 @@ A function counts as matched when its length and every instruction are identical
 | Assembler | its own `as` |
 | Flags | `-O1 -g -G0` for `src/src/`, `-O2 -g -G0` for `src/math/`, `src/noise/` and `src/procedurals/`; assembler `-g -G0 -al=/dev/null` |
 
-## Layout
+</details>
+<details>
+<summary><b>Layout</b></summary>
 
 | Path | |
 |---|---|
@@ -89,12 +143,31 @@ A function counts as matched when its length and every instruction are identical
 | `NOTES.md` | what is known about the game and the compiler, and what is open |
 | `AGENTS.md` | the source rules |
 
-## Is the comparison to be trusted?
+</details>
+<details>
+<summary><b>Is the comparison to be trusted?</b></summary>
 
 There are two comparers, `tools/compare.py` and `build/bin/match`, written apart from each other. `tools/tests/pairtest.py` changes the addresses in the matching functions of the original, one at a time, and `build/bin/mutate -s src` plants mistakes in the source. NOTES.md, "Tests of the tools", says what came out: every change that makes a difference was noticed.
 
 The tools have tests of their own: `bash tools/selftest.sh FOLDER`, in WSL, where FOLDER is that of Hard Hitter Tennis's decompilation, the project they come from. They need that game's executable in its `orig/`, and its compiler, `ee-gcc2.96`, beside this game's.
 
-## Credits
+</details>
+<details>
+<summary><b>Credits</b></summary>
 
-The tools come from the earlier projects of the same series, [Hard Hitter Tennis](https://github.com/lemiur/hard-hitter-tennis-decomp) first.
+The tools come from the earlier projects of the same series, [Hard Hitter Tennis](https://github.com/Byrgenwerth-Labs/hard-hitter-tennis-decomp) first.
+
+</details>
+<details>
+<summary><b>Disclaimer</b></summary>
+
+No executable, picture, sound or other file of the game is in this repository, and neither is a compiler. You need your own copy of the game. The texts and tables that stand in the code are here, because the source doesn't match without them. They belong to their owners.
+This is an unofficial project, not connected with the game's developer or publisher.
+
+Rights holders who have a concern about this repository can write to the e-mail address on
+[the organization's GitHub profile](https://github.com/Byrgenwerth-Labs).
+
+</details>
+</td>
+</tr>
+</table>
