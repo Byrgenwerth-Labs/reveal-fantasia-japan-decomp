@@ -70,7 +70,7 @@ What the files are about:
 | `procedurals/water/` | a surface of water | 1 | 7 | 3,660 |
 
 - **The game's own assembler,** 0x178AA4 to 0x1796F8, 3,156 bytes: `trig.s`, `vec3d.s`, `vec2d.s`, `vec4d.s`, `matrix.s`. `ramfont.s` has only data. They were written in assembly, so there is no C to find. They aren't in the count, and their functions are declared in `include/library.h`.
-- **zlib 1.1.3,** 0x17DC28 to 0x180F50, 29 functions in 9 files, 13,052 bytes. Its version stands in one of its texts. It has records like the rest, but it is public source of other authors, so it is left out of the count. Its public source gives these bytes: version 1.1.4, compiled with the game's compiler, `-O2 -G0` and every `long` as an `int`, matches in 24 of the 29 functions, 4,916 bytes. The other five are inflate_blocks, inflate_codes, inflate_fast and huft_build, and `zcalloc`, all 19 of whose instructions differ, so the game probably has its own. Version 1.1.3 itself wasn't at hand; that the first four differ because 1.1.4 changed them is a guess.
+- **zlib 1.1.3,** 0x17DC28 to 0x180F50, 29 functions in 9 files, 13,052 bytes. Its version stands in one of its texts. It has records like the rest, but it is public source of other authors, so it is left out of the count. **1.1.3 itself, in `named/zlib/`, gives all 29 functions,** compiled with SN's 991111b, `-O2 -G0`. Before that, only 1.1.4 had been compared: version 1.1.4, compiled with the game's compiler, `-O2 -G0` and every `long` as an `int`, matches in 24 of the 29 functions, 4,916 bytes. The other five are inflate_blocks, inflate_codes, inflate_fast and huft_build, and `zcalloc`, all 19 of whose instructions differ, so the game probably has its own. Version 1.1.3 itself wasn't at hand; that the first four differ because 1.1.4 changed them is a guess.
 - **Left out as well:** Sony's libraries (2.3.0 to 2.3.4), newlib and GCC's library.
 - **Texts are Japanese,** in Shift-JIS: 355 of 356 texts with such characters can be read as Shift-JIS, none as EUC. The files here are UTF-8, and the tools convert.
 - **No header has code.** Every line record names the .c file itself. Yet the same few calculations for vector unit 0 come again and again, so they were macros (below).
@@ -261,7 +261,6 @@ They stay, and the source has `// BUG:` at each place.
 
 ## Not checked
 
-- zlib 1.1.3 itself: only 1.1.4 was compared.
 - Nothing here has been run. A source that compiles to the same bytes does what the game does, but what the banners say about it rests on reading.
 - Plain Linux without Windows isn't tested.
 

@@ -54,35 +54,6 @@ address,size,name,file,what
 0x00179648,68,m4_transpose,,the game's own: assembly for vectors and angles
 0x0017968C,60,m4_matrix_scale,,the game's own: assembly for vectors and angles
 0x001796C8,48,m4_scale_matrix,,the game's own: assembly for vectors and angles
-0x0017DC28,160,uncompress,uncompr.c,zlib
-0x0017DCC8,92,inflateReset,inflate.c,zlib
-0x0017DD28,108,inflateEnd,inflate.c,zlib
-0x0017DD98,328,inflateInit2_,inflate.c,zlib
-0x0017DEE0,36,inflateInit_,inflate.c,zlib
-0x0017DF08,1256,inflate,inflate.c,zlib
-0x0017E3F0,200,inflateSetDictionary,inflate.c,zlib
-0x0017E4B8,308,inflateSync,inflate.c,zlib
-0x0017E5F0,64,inflateSyncPoint,inflate.c,zlib
-0x0017E630,12,zlibVersion,zutil.c,zlib
-0x0017E640,32,zError,zutil.c,zlib
-0x0017E660,76,zcalloc,zutil.c,zlib
-0x0017E6B0,8,zcfree,zutil.c,zlib
-0x0017E6B8,392,adler32,adler32.c,zlib
-0x0017E840,176,inflate_blocks_reset,infblock.c,zlib
-0x0017E8F0,228,inflate_blocks_new,infblock.c,zlib
-0x0017E9D8,3196,inflate_blocks,infblock.c,zlib
-0x0017F658,104,inflate_blocks_free,infblock.c,zlib
-0x0017F6C0,68,inflate_set_dictionary,infblock.c,zlib
-0x0017F708,16,inflate_blocks_sync_point,infblock.c,zlib
-0x0017F718,112,inflate_codes_new,infcodes.c,zlib
-0x0017F788,2124,inflate_codes,infcodes.c,zlib
-0x0017FFD8,40,inflate_codes_free,infcodes.c,zlib
-0x00180000,1140,inflate_fast,inffast.c,zlib
-0x00180478,1600,huft_build,inftrees.c,zlib
-0x00180AB8,256,inflate_trees_bits,inftrees.c,zlib
-0x00180BB8,496,inflate_trees_dynamic,inftrees.c,zlib
-0x00180DA8,56,inflate_trees_fixed,inftrees.c,zlib
-0x00180DE0,368,inflate_flush,infutil.c,zlib
 0x00180F50,400,sceGsResetGraph,,"Sony, C library, GCC"
 0x001810E0,12,sceGsGetGParam,,"Sony, C library, GCC"
 0x001810F0,104,sceGsResetPath,,"Sony, C library, GCC"

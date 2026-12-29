@@ -118,10 +118,11 @@ The map and the figures count the code that this project decompiles: 506,092 of 
 | **The game's own:** assembly files for angles, vectors and matrices, one of them `trig.s` | 52 | 3,108 | **not decompiled** |
 | Functions of the game that are assembly in the original | 14 | 1,920 | listed in `config/original_asm.csv` |
 | Libraries that come with the tools: Sony's, the C library, GCC's | 622 | 106,984 | part of every PS2 game |
-| zlib | 29 | 13,052 | public source |
 | Without a name: the space between functions, and small pieces of the libraries |  | 4,788 |  |
 
 The programs for the vector units, 6,480 bytes, are here: 1 file in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLPS_250.94 vu` compares them with the original, and all are identical. The figures don't count them.
+
+More of the program's code is in [`named/`](named), compared by the functions' names alone, because it has no debug info or isn't the studio's: zlib 1.1.3. All 29 functions, 13,052 bytes, match, with everything they refer to: `python tools/named.py` compiles and compares them, and [`config/named.csv`](config/named.csv) lists them. The figures don't count them. zlib is other people's work under its own licence, which stands in its files.
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
@@ -131,7 +132,7 @@ The programs for the vector units, 6,480 bytes, are here: 1 file in [`vu/`](vu),
 <details>
 <summary><b>What counts</b></summary>
 
-2,040 functions, 508,012 bytes, in 143 C files, and five files with only variables: all of the game's own code that was written in C. Its assembler files (3 KB) and zlib 1.1.3 (13 KB), which the game contains, are listed apart in NOTES.md. GCC's library, newlib and Sony's libraries are left out.
+2,040 functions, 508,012 bytes, in 143 C files, and five files with only variables: all of the game's own code that was written in C. zlib 1.1.3 (13 KB), which the game contains, is in `named/`. Its assembler files (3 KB) are listed in `config/left_out.csv`. GCC's library, newlib and Sony's libraries are left out.
 
 </details>
 <details>
