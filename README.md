@@ -105,7 +105,7 @@ A function counts as matched when its length and every instruction are identical
 
 <!-- status:figures -->2,025 of 2,026 functions matched (99.95%), 504,724 of 506,092 bytes (99.73%).
 
-<!-- whole:figures -->With the libraries that the program contains: 2,054 of 2,729 functions (75.27%), 517,776 of 629,236 bytes (82.29%). [ByteMatch](https://bytematch.dev/Byrgenwerth-Labs/reveal-fantasia-japan-decomp) shows these.
+<!-- whole:figures -->With the libraries that the program contains: 2,541 of 2,729 functions (93.11%), 593,144 of 628,880 bytes (94.32%). [ByteMatch](https://bytematch.dev/Byrgenwerth-Labs/reveal-fantasia-japan-decomp) shows these.
 
 <!-- linked:figures -->Linked: 139 of 143 files, 472,884 of 508,012 bytes (93.09%), come out of the linker as they are in the original, with their constants and variables. [`config/linked.csv`](config/linked.csv) says why the others don't yet: a function is open, or variables stand in another order. `python tools/link.py --write` repeats it, after `tools/compare.py`. What this project doesn't have is known to the linker only by its address.
 
@@ -119,12 +119,12 @@ The map and the first line of figures count the code of `src/`: 506,092 of the 6
 |---|---|---|---|
 | **The game's own:** assembly files for angles, vectors and matrices, one of them `trig.s` | 52 | 3,108 | **not decompiled** |
 | Functions of the game that are assembly in the original | 14 | 1,920 | listed in `config/original_asm.csv` |
-| Libraries that come with the tools: Sony's, the C library, GCC's | 622 | 106,984 | part of every PS2 game |
+| Libraries that come with the tools: Sony's, the C library, GCC's | 94 | 18,612 | part of every PS2 game |
 | Without a name: the space between functions, and small pieces of the libraries |  | 4,788 |  |
 
 The programs for the vector units, 6,480 bytes, are here: 1 file in [`vu/`](vu), in the language of Sony's assembler. `python tools/vu.py check orig/SLPS_250.94 vu` compares them with the original, and all are identical. The figures don't count them.
 
-More of the program's code is in [`named/`](named), compared by the functions' names alone, because it has no debug info or isn't the studio's: zlib 1.1.3. All 29 functions, 13,052 bytes, match, with everything they refer to: `python tools/named.py` compiles and compares them, and [`config/named.csv`](config/named.csv) lists them. The map doesn't count them; the figures with the libraries do. zlib is other people's work under its own licence, which stands in its files.
+More of the program's code is in [`named/`](named), compared by the functions' names alone, because it has no debug info or isn't the studio's: those parts of Sony's libraries, of the C library (newlib) and of GCC's own functions that are solved in one of these projects and have exactly the same instructions here (`named/shared/`). Of its 557 functions 516 match (88,420 bytes), with everything they refer to; 41 still differ. `python tools/named.py` compiles and compares them, and [`config/named.csv`](config/named.csv) lists each with its state. These are first versions; the names of types, members, parameters and of some files are ours. The map doesn't count them; the figures with the libraries do. zlib is other people's work under its own licence, which stands in its files. newlib and GCC's library are other people's work under their own licences: `named/shared/newlib/COPYING.NEWLIB`, `named/shared/newlib/COPYING.GCC` and the heads of the files.
 
 [`config/left_out.csv`](config/left_out.csv) names every function of it.
 
@@ -134,7 +134,7 @@ More of the program's code is in [`named/`](named), compared by the functions' n
 <details>
 <summary><b>What counts</b></summary>
 
-2,040 functions, 508,012 bytes, in 143 C files, and five files with only variables: all of the game's own code that was written in C. zlib 1.1.3 (13 KB), which the game contains, is in `named/`. Its assembler files (3 KB) are listed in `config/left_out.csv`. GCC's library, newlib and Sony's libraries are left out.
+2,040 functions, 508,012 bytes, in 143 C files, and five files with only variables: all of the game's own code that was written in C. zlib 1.1.3 (13 KB), which the game contains, is in `named/`. Its assembler files (3 KB) are listed in `config/left_out.csv`. GCC's library, newlib and Sony's libraries are not among them; `named/` has a part of these.
 
 </details>
 <details>
